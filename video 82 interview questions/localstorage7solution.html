@@ -7,12 +7,20 @@
 </head>
 <body>
     <script>
-        if(localStorage.getItem("name")){
-            a  = localStorage.getItem("name")
-            document.write("Welcome" + a)
+        function saveNoteTpoLocalStorage(note){
+            localStorage.setItem("note",note);
         }
-        let a= prompt("Enter your names here")
-        localStorage.setItem("name",a);
+            let note = localStorage.getItem("note");
+            if(note){
+                document.write(note)
+            }
+
+            document.querySelector("button").addEventListener("click",(){
+                let note= prompt("Enter your note");
+                saveNoteToLocalStorage(note);
+                document.write(note)
+            })
+        
     </script>
 </body>
 </html>
